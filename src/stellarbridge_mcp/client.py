@@ -98,7 +98,8 @@ class StellarBridgeClient:
         return self._request("PATCH", f"/objects/{object_id}", json=payload)
 
     def delete_object(self, object_id: int) -> Any:
-        return self._request("DELETE", f"/objects/{object_id}")
+        raw = self._request("DELETE", f"/objects/{object_id}")
+        return _unwrap_api_response_data(raw)
 
     def get_upload_url(self, object_id: int) -> Any:
         return self._request("GET", f"/objects/{object_id}/upload-url")
@@ -125,21 +126,6 @@ class StellarBridgeClient:
     def list_policy_attachments(self, object_id: int) -> Any:
         return self._request("GET", f"/objects/{object_id}/policy-attachments")
 
-    def attach_policy(self, object_id: int, policy_id: int) -> Any:
-        raw = self._request(
-            "POST",
-            f"/objects/{object_id}/policy-attachments",
-            json={"policy_id": policy_id, "priority": 0},
-        )
-        if isinstance(raw, dict) and isinstance(raw.get("data"), dict):
-            att = raw["data"].get("attachment")
-            if isinstance(att, dict) and "id" in att:
-                return {"attachmentId": att["id"]}
-        return raw
-
-    def detach_policy(self, object_id: int, attachment_id: str) -> Any:
-        return self._request("DELETE", f"/objects/{object_id}/policy-attachments/{attachment_id}")
-
     # ------------------------------------------------------------------
     # Projects
     # ------------------------------------------------------------------
@@ -155,7 +141,8 @@ class StellarBridgeClient:
         return self._request("POST", "/projects", json={"name": name, "partner_ids": partner_ids})
 
     def delete_project(self, project_id: int) -> Any:
-        return self._request("DELETE", f"/projects/{project_id}")
+        raw = self._request("DELETE", f"/projects/{project_id}")
+        return _unwrap_api_response_data(raw)
 
     # ------------------------------------------------------------------
     # Transfers (bridge)
