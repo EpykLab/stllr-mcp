@@ -1,0 +1,27 @@
+{
+  "workflows": [
+    {
+      "id": "1",
+      "name": "Automated Invoice Archival"
+      "description": "Agent monitors a local folder for new invoice PDFs, creates a file placeholder in the 'Invoices' Drive project, uploads each file, and organizes them into subfolders by month/client."
+      "successCriteria": [
+        {
+          "something": "something"
+        },
+      "prompts": [
+        {
+          "id": "1",
+          "prompt": "",
+        },
+        {
+          
+        }
+        
+      ]
+      ]
+    }
+  ]
+  "perToolPrompts": [
+    
+  ]
+}
